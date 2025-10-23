@@ -55,3 +55,41 @@ script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&callback=ini
 script.async = true;
 script.defer = true;
 document.head.appendChild(script);
+
+// IP Geolocation and Table Logic
+document.addEventListener('DOMContentLoaded', () => {
+    const infoContainer = document.getElementById('info-container');
+    const toggleButton = document.getElementById('toggle-button');
+    const tableBody = document.querySelector('#info-table tbody');
+
+    toggleButton.addEventListener('click', () => {
+        infoContainer.classList.toggle('collapsed');
+        if (infoContainer.classList.contains('collapsed')) {
+            toggleButton.textContent = 'Show Info';
+        } else {
+            toggleButton.textContent = 'Hide Info';
+        }
+    });
+
+    fetch('http://ip-api.com/json')
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                const country = data.country;
+
+                // Get and update visit count
+                let visitCount = localStorage.getItem(country) || 0;
+                visitCount++;
+                localStorage.setItem(country, visitCount);
+
+                const newRow = tableBody.insertRow();
+                newRow.innerHTML = `
+                    <td>${data.query}</td>
+                    <td>${country}</td>
+                    <td>${data.city}</td>
+                    <td>${visitCount}</td>
+                `;
+            }
+        })
+        .catch(error => console.error('Error fetching IP geolocation data:', error));
+});
