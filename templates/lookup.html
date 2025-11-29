@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Person Lookup{% endblock %}
+
+{% block content %}
+    <h1>Enhanced Person Lookup</h1>
+    <p>Enter a name or email address to search for publicly available information.</p>
+
+    <form method="post" action="/lookup">
+        <div style="margin-bottom: 15px;">
+            <label for="query">Name or Email:</label><br>
+            <input type="text" id="query" name="query" required style="width: 300px; padding: 8px;">
+        </div>
+        <button type="submit" style="padding: 10px 20px; background: #333; color: white; border: none; cursor: pointer;">Search</button>
+    </form>
+
+    {% if results %}
+        <hr>
+        <h2>Results for "{{ query }}"</h2>
+
+        {% if is_email %}
+            <div class="alert" style="background-color: #ff9800;">
+                <strong>Warning:</strong> Checking passwords requires an API key for "Have I Been Pwned".
+                However, we can check for the <em>presence</em> of this email on known platforms.
+            </div>
+        {% endif %}
+
+        {% for category, items in results.items() %}
+            <h3>{{ category }}</h3>
+            <ul>
+                {% for item in items %}
+                    <li>
+                        {% if item.type == 'link' %}
+                            <a href="{{ item.url }}" target="_blank">{{ item.text }}</a>
+                        {% elif item.type == 'image' %}
+                            {{ item.text }} <br> <img src="{{ item.url }}" alt="Gravatar">
+                        {% else %}
+                            {{ item.text }}
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+requests
+beautifulsoup4
+pyjwt
+passlib
+bcrypt==3.2.2

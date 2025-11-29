@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}OSINT: {{ topic_title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ topic_title }}</h1>
+    <p>Open Source Intelligence (OSINT) for <strong>{{ topic_title }}</strong> involves gathering data from publicly available sources.</p>
+
+    <h3>Key Concepts</h3>
+    <ul>
+        <li>Understanding digital footprints.</li>
+        <li>Cross-referencing data points.</li>
+        <li>Verifying information sources.</li>
+    </ul>
+
+    <h3>Common Techniques</h3>
+    <p>Investigators often use search operators (dorks), specialized search engines, and automated tools to collect information about {{ topic_title|lower }}.</p>
+
+    <div style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+        <em>Note: Always ensure your OSINT activities comply with local laws and platform terms of service.</em>
+    </div>
+{% endblock %}

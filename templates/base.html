@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My OSINT Website{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; display: flex; }
+        nav { width: 250px; background: #333; color: white; height: 100vh; padding: 20px; box-sizing: border-box; }
+        nav h2 { margin-top: 0; }
+        nav ul { list-style: none; padding: 0; }
+        nav li { margin-bottom: 10px; }
+        nav a { color: #ddd; text-decoration: none; display: block; padding: 5px; }
+        nav a:hover { background: #555; color: white; }
+        main { flex-grow: 1; padding: 40px; }
+        .alert { padding: 10px; background-color: #f44336; color: white; margin-bottom: 15px; }
+        .success { padding: 10px; background-color: #4CAF50; color: white; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    {% if request.state.user %}
+    <nav>
+        <h2>OSINT Toolkit</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/lookup">Person Lookup</a></li>
+            <hr>
+            <li><strong>Resources</strong></li>
+            <li><a href="/osint/Social%20Media">Social Media</a></li>
+            <li><a href="/osint/Email%20Analysis">Email Analysis</a></li>
+            <li><a href="/osint/Domain%20Intel">Domain Intel</a></li>
+            <li><a href="/osint/IP%20Address">IP Address</a></li>
+            <li><a href="/osint/Image%20Verification">Image Verification</a></li>
+            <li><a href="/osint/Video%20Verification">Video Verification</a></li>
+            <li><a href="/osint/Geolocation">Geolocation</a></li>
+            <li><a href="/osint/Dark%20Web">Dark Web</a></li>
+            <li><a href="/osint/Public%20Records">Public Records</a></li>
+            <li><a href="/osint/IoT%20Devices">IoT Devices</a></li>
+            <hr>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+    {% endif %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
